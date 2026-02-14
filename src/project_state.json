@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Project now includes implementing email-and-password authentication for admin login.",
+  "architectural_notes": [
+    "Authentication should support email + password login (admin access) instead of requiring admin creation only within the system."
+  ],
+  "known_issues": [
+    "User cannot log in as admin with email/password because email/password authentication is not currently supported."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-update-the-frontend-admin-access-flow-to-allow-a-logged-in-user-to-enter-email-and-password-and-become-admin-when-the-backend-credentials-are-valid",
+      "title": "Update the frontend Admin access flow to allow a logged-in user to enter email and password and become admin when the backend credentials are valid.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add email-and-password login for admin users",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add backend support for an admin email/password credential that can be used to elevate the currently authenticated caller (Internet Identity principal) to admin.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Ensure upgrade safety for the new stored admin email/password credential.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Enable admin login using email and password",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T08:38:35.354Z",
+  "summary": "The diff does not implement email/password-based admin elevation. Backend changes keep token-based admin claiming and remove a public metadata method; frontend remains centered on admin-token claiming with no email/password admin login UI. No upgrade-safe persisted credential state or migration updates are shown.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Add backend support for an admin email/password credential (stored as email + password verifier, not plaintext), provide an admin-restricted (or bootstrap) setter, and implement loginAsAdminWithEmailPassword(email,password) that verifies credentials, requires non-anonymous caller, assigns admin role persistently, and traps with a clear invalid-credentials error.",
+      "reason": "backend/main.mo shows only token-based admin elevation (makeAdminToMe) and a stable adminToken; there is no stored admin email, no password verifier, no setter for credentials, and no loginAsAdminWithEmailPassword method or invalid-credentials trap message.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Update AdminAccessPage to add an English 'Admin login' section for authenticated users with Email/Password inputs and submit; call the new backend method, show loading, refresh admin status and show success; show backend error message on failure.",
+      "reason": "frontend/src/pages/AdminAccessPage.tsx (truncated) shows token-based admin claiming (adminToken input + makeAdminToMe) and no email/password inputs or call to a loginAsAdminWithEmailPassword backend method.",
+      "evidence": [
+        "frontend/src/pages/AdminAccessPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Ensure upgrade safety for stored admin email/password credential; add/update backend/migration.mo if needed so upgrades preserve existing access-control state and migrate new credential state safely.",
+      "reason": "No new stable/persisted state for email/password credentials is implemented, and no migration file changes are present. backend/main.mo includes only a comment about migration 'in future upgrades' but does not implement upgrade-safe persistence for the new credential.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Removed getPublicActorMetadata with a security-related comment about not exposing the admin token publicly.",
+      "reason": "The BuildRequest focuses on adding email/password-based admin elevation while keeping Internet Identity as the underlying identity. It does not request removing public actor metadata or changing admin-token exposure behavior.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.86,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/pages/AdminAccessPage.tsx",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "build_request",
+  "title": "Enable admin login using email and password",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add backend support for an admin email/password credential that can be used to elevate the currently authenticated caller (Internet Identity principal) to admin.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "allow to use email and password to login"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores an admin email and a password verifier (do not store plaintext password).",
+        "Backend exposes a method to set/replace the admin email/password that is restricted to existing admins (or to the initial bootstrap flow if no admin exists, consistent with the current admin-token initialization behavior).",
+        "Backend exposes a method like `loginAsAdminWithEmailPassword(email, password)` that: (1) requires the caller to be non-anonymous, (2) verifies the credentials, and (3) assigns admin role to the caller principal when valid.",
+        "Invalid credentials produce a clear error message (trap) that the frontend can display (e.g., \"Invalid email or password\").",
+        "Admin role assignment is persisted via the existing access-control mechanism, so `isCallerAdmin()` returns true after successful email/password admin login."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Update the frontend Admin access flow to allow a logged-in user to enter email and password and become admin when the backend credentials are valid.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "allow to use email and password to login"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In `frontend/src/pages/AdminAccessPage.tsx`, add an \"Admin login\" section for authenticated users that includes Email and Password inputs and a submit button.",
+        "On submit, call the new backend method to authenticate using email/password and elevate the current user to admin; show loading state while the request is in flight.",
+        "On success, the UI refreshes admin status and shows a success message indicating the user is now Admin.",
+        "On failure, the UI shows an error message returned from the backend (e.g., invalid credentials).",
+        "All user-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Ensure upgrade safety for the new stored admin email/password credential.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "allow to use email and password to login"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If adding new persisted/stable state is required for admin credentials, implement it in a way that does not break upgrades.",
+        "If an upgrade migration is necessary, add/update `backend/migration.mo` according to the project’s conditional migration policy so existing deployments upgrade cleanly without losing prior access-control state."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in `backend/main.mo`.",
+    "Do not edit immutable frontend paths: `frontend/src/hooks/useInternetIdentity.ts`, `frontend/src/hooks/useActor.ts`, `frontend/src/main.tsx`, and `frontend/src/components/ui/*`.",
+    "Do not introduce third-party authentication providers; keep Internet Identity as the underlying principal identity mechanism."
+  ],
+  "nonGoals": [
+    "Implementing a full replacement for Internet Identity authentication (email/password-only access without an Internet Identity principal).",
+    "Password reset via email, OTP flows, or email delivery integrations.",
+    "Adding external databases or off-chain storage for credentials."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

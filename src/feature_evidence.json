@@ -1,0 +1,24 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-frontend-admin-access-flow-to-allow-a-logged-in-user-to-enter-email-and-password-and-become-admin-when-the-backend-credentials-are-valid",
+      "featureTitle": "Update the frontend Admin access flow to allow a logged-in user to enter email and password and become admin when the backend credentials are valid.",
+      "files": [
+        "frontend/src/pages/AdminAccessPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

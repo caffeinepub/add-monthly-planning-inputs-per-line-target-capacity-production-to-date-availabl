@@ -1,2 +1,3 @@
-# add-monthly-planning-inputs-per-line-target-capacity-production-to-date-availabl
-Exported from Caffeine project: Enable admin login using email and password
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

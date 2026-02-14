@@ -1,0 +1,30 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Admin email/password elevation UI",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Add an authenticated admin email/password login section on the Admin access page that calls the backend to elevate the current Internet Identity principal to admin and surfaces success/error states.",
+      "acceptanceCriteria": [
+        "In `frontend/src/pages/AdminAccessPage.tsx`, add an \"Admin login\" section for authenticated users that includes Email and Password inputs and a submit button.",
+        "On submit, call the new backend method to authenticate using email/password and elevate the current user to admin; show loading state while the request is in flight.",
+        "On success, the UI refreshes admin status and shows a success message indicating the user is now Admin.",
+        "On failure, the UI shows an error message returned from the backend (e.g., invalid credentials).",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminAccessPage.tsx",
+          "operation": "modify",
+          "description": "Add an \"Admin login\" section (visible for authenticated non-admin users) with Email + Password fields and submit action. Use shadcn-ui form primitives already in use on the page (Card, Input, Label, Button, Alert) to keep styling consistent; verify the component's usage instructions before implementing. On submit, call the backend capability `loginAsAdminWithEmailPassword(email, password)` via the existing actor, show an in-flight loading state, then re-check admin status (e.g., call `isCallerAdmin()`) and show a success message when elevated. On errors, display the backend-provided error message text (e.g., \"Invalid email or password\") in the existing error Alert; ensure all user-facing text is English."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Update the generated backend TypeScript interface typing to include the new backend capability `loginAsAdminWithEmailPassword(email: string, password: string): Promise<void>` so the new Admin login call in `AdminAccessPage.tsx` type-checks and builds cleanly."
+        }
+      ]
+    }
+  ]
+}
